@@ -85,14 +85,27 @@ class ServicoAutorizado(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
 class OrdemServico(db.Model):
+    __tablename__ = "ordem_servico"
+
     id = db.Column(db.Integer, primary_key=True)
-    anexos = db.relationship("Anexo", backref="ordem", cascade="all, delete-orphan")
+
+    # FK do veículo + RELACIONAMENTO para acessar os.veiculo
     veiculo_id = db.Column(db.Integer, db.ForeignKey("veiculo.id"), nullable=False)
+    veiculo = db.relationship(
+        "Veiculo",
+        lazy="joined",  # carrega o veículo junto; pode remover se preferir lazy padrão
+        backref=db.backref("ordens_servico", cascade="all, delete-orphan")
+    )
+
     descricao = db.Column(db.String(200), nullable=False)
     status = db.Column(db.String(20), default="aberta")  # aberta, aprovada, concluida, cancelada
     custo_total = db.Column(db.Float, default=0)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    # Itens e anexos vinculados à OS
     itens = db.relationship("ItemOS", backref="os", cascade="all, delete-orphan")
+    anexos = db.relationship("Anexo", backref="ordem", cascade="all, delete-orphan")
+
 
 class ItemOS(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -682,3 +695,25 @@ if __name__ == "__main__":
         init_db()
     app.run(host="0.0.0.0", port=5000, debug=True)
 
+
+# --- Cancelar serviço autorizado (mantém no histórico) ---
+@app.post("/servicos/<int:sid>/cancelar")
+@login_required(role="gestor")
+def servico_cancelar(sid):
+    s = ServicoAutorizado.query.get_or_404(sid)
+    s.status = "cancelado"
+    db.session.commit()
+    audit("cancelar", "ServicoAutorizado", s.id, f"vid={s.veiculo_id}")
+    flash("Serviço cancelado.", "ok")
+    return redirect(url_for("gestor_dashboard"))
+
+# --- Excluir (apagar definitivamente) ---
+@app.post("/servicos/<int:sid>/excluir")
+@login_required(role="gestor")
+def servico_excluir(sid):
+    s = ServicoAutorizado.query.get_or_404(sid)
+    db.session.delete(s)
+    db.session.commit()
+    audit("excluir", "ServicoAutorizado", sid)
+    flash("Serviço excluído.", "ok")
+    return redirect(url_for("gestor_dashboard"))

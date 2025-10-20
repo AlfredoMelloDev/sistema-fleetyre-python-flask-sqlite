@@ -1,10 +1,16 @@
-
 {% extends "base.html" %}
 {% block content %}
+
 <h2>Veículos</h2>
+
+<!-- Botão voltar igual ao "Novo Veículo" -->
+<a href="{{ url_for('gestor_dashboard') }}" class="btn primary">← Voltar ao Painel</a>
+
+<!-- Botão adicionar veículo -->
 <a class="btn primary" href="{{ url_for('veiculos_novo') }}">+ Novo Veículo</a>
+
 <div class="grid" style="margin-top:10px">
-{% for v in veiculos %}
+  {% for v in veiculos %}
   <div class="card">
     <h3>{{ v.placa }}</h3>
     <p><strong>Motorista:</strong> {{ v.motorista }}</p>
@@ -17,6 +23,9 @@
       </form>
     </div>
   </div>
-{% endfor %}
+  {% else %}
+  <p class="text-muted">Nenhum veículo cadastrado.</p>
+  {% endfor %}
 </div>
+
 {% endblock %}

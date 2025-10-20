@@ -1,24 +1,24 @@
 {% extends "base.html" %}
 {% block content %}
 
+<header class="dash-topbar only-nav">
+  <nav class="dash-nav">
+    <a href="{{ url_for('veiculos_list') }}">Veículos</a>
+    <a href="{{ url_for('pneus_list') }}">Pneus</a>
+    <a href="{{ url_for('os_list') }}">Ordens de Serviço</a>
+    <a href="{{ url_for('servicos_autorizados') }}">Serviços Autorizados</a>
+    <a href="{{ url_for('barcode_tool') }}">Código de Barras</a>
+    <a href="{{ url_for('notificacoes') }}">Notificações</a>
+  </nav>
+</header>
+
 {% with m=get_flashed_messages(with_categories=true) %}
   {% if m %}
     {% for cat, msg in m %}
-      <div class="alert alert-{{ 'success' if cat=='ok' else 'danger' if cat=='error' else 'info' }} py-2">{{ msg }}</div>
+      <div class="flash {{ cat }}">{{ msg }}</div>
     {% endfor %}
   {% endif %}
 {% endwith %}
-
-<h2 class="h4 mb-3">Painel do Gestor</h2>
-
-<nav class="d-flex gap-2 flex-wrap mb-3 small">
-  <a href="{{ url_for('veiculos_list') }}">🚚 Veículos</a> |
-  <a href="{{ url_for('pneus_list') }}">🛞 Pneus</a> |
-  <a href="{{ url_for('os_list') }}">📋 Ordens de Serviço</a> |
-  <a href="{{ url_for('servicos_autorizados') }}">✅ Serviços Autorizados</a> |
-  <a href="{{ url_for('barcode_tool') }}">� barcode Código de Barras</a> |
-  <a href="{{ url_for('notificacoes') }}">🔔 Notificações</a>
-</nav>
 
 <section class="card p-3 mb-4">
   <h3 class="h6 mb-3">Autorizar novo serviço</h3>
@@ -42,7 +42,7 @@
 </section>
 
 <section class="mb-4">
-  <h3 class="h6 mb-2">🚚 Veículos</h3>
+  <h3 class="h6 mb-2">Veículos</h3>
   <div class="table-responsive">
     <table class="table table-sm table-bordered align-middle">
       <thead>
@@ -68,7 +68,7 @@
 </section>
 
 <section class="mb-4">
-  <h3 class="h6 mb-2">🛞 Pneus em Estoque</h3>
+  <h3 class="h6 mb-2">Pneus em Estoque</h3>
   <div class="table-responsive">
     <table class="table table-sm table-bordered align-middle">
       <thead>
@@ -95,12 +95,12 @@
 </section>
 
 <section>
-  <h3 class="h6 mb-2">✅ Serviços Autorizados Recentes</h3>
+  <h3 class="h6 mb-2">Serviços Autorizados Recentes</h3>
   <div class="table-responsive">
     <table class="table table-sm table-bordered align-middle">
       <thead>
         <tr>
-          <th>#</th><th>Veículo</th><th>Descrição</th><th>Status</th><th>Criado em</th>
+          <th>#</th><th>Veículo</th><th>Descrição</th><th>Status</th><th>Criado em</th><th style="width:130px;text-align:right;">Ações</th>
         </tr>
       </thead>
       <tbody>
@@ -111,15 +111,23 @@
           <td>{{ s.descricao }}</td>
           <td>{{ s.status }}</td>
           <td>{{ s.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+          <td style="text-align:right;white-space:nowrap;">
+            <form method="post"
+                  action="{{ url_for('servico_excluir', sid=s.id) }}"
+                  onsubmit="return confirm('Excluir definitivamente? Esta ação não pode ser desfeita.');"
+                  style="display:inline;">
+              <button class="btn small"
+                      style="background:#fee2e2;color:#7f1d1d;border:1px solid #fecaca;padding:6px 12px;border-radius:999px;">
+                Excluir
+              </button>
+            </form>
+          </td>
         </tr>
         {% else %}
-        <tr><td colspan="5" class="text-muted">Sem autorizações.</td></tr>
+        <tr><td colspan="6" class="text-muted">Sem autorizações.</td></tr>
         {% endfor %}
       </tbody>
     </table>
-  </div>
-  <div class="mt-2">
-    <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('servicos_autorizados') }}">Ver todos</a>
   </div>
 </section>
 

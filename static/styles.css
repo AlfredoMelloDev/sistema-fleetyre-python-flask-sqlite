@@ -54,3 +54,176 @@ input:focus,select:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(28
 
 .quick-actions{display:flex;flex-wrap:wrap;gap:10px}
 .muted{color:#6b7c93;font-size:.95rem;margin-top:8px}
+
+/* ===== Painel do Gestor: topo só com nav ===== */
+.dash-topbar{
+  display:flex;
+  align-items:center;
+  justify-content:center;     /* só nav, centralizado */
+  gap:0;
+  margin:-8px -8px 16px;       /* encosta nas bordas do content se houver padding */
+  padding:12px 16px;
+  background:linear-gradient(90deg,var(--brand1),var(--brand2));
+  color:#fff;
+  border-radius:10px;
+  box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+
+/* remove possíveis restos de layout de cabeçalho completo */
+.dash-topbar.only-nav .logo-area,
+.dash-topbar.only-nav .user-area{ display:none !important; }
+
+.dash-nav{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.dash-nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  padding:6px 10px;
+  border-radius:8px;
+  transition:all .2s ease;
+}
+.dash-nav a:hover{
+  background:rgba(255,255,255,.16);
+  text-decoration:none;
+}
+/* ===== Ações em tabela (gestor) ===== */
+.action-col {
+  width: 180px;            /* espaço confortável */
+  text-align: right;
+  white-space: nowrap;
+}
+
+.actions {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* botão pílula base */
+.btn-chip {
+  --bd: #d7e3f7;
+  --fg: #0b61b3;
+  --bg: #f3f8ff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--bd);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  transition: .15s ease;
+}
+.btn-chip:hover { filter: brightness(0.96); }
+.btn-chip:active { transform: translateY(1px); }
+
+/* variantes */
+.btn-cancel {
+  --bd: #fed7aa;
+  --bg: #fff7ed;
+  --fg: #9a3412;
+}
+.btn-danger {
+  --bd: #fecaca;
+  --bg: #fef2f2;
+  --fg: #991b1b;
+}
+
+/* ===== Topbar com botão Sair alinhado ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: linear-gradient(90deg, var(--brand1), var(--brand2));
+  color: #fff;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+}
+
+/* Logo e título à esquerda */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #fff;
+  color: #0b1b2b;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.title {
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+/* Botão "Sair" fixado à direita */
+.logout-area {
+  display: flex;
+  align-items: center;
+}
+
+.logout-pill,
+.logout-pill:visited {
+  background: #fff;
+  color: #0a7fb3;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.logout-pill:hover {
+  background: #e6f7ff;
+  color: #075e86;
+}
+
+/* remove cor roxa dos links visitados */
+a, a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== Botão "Início" ===== */
+.nav-home {
+  display: flex;
+  align-items: center;
+}
+
+.home-btn,
+.home-btn:visited {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.home-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+  text-decoration: none;
+}
+
+.btn.primary {
+  background: linear-gradient(90deg, var(--brand1), var(--brand2));
+  color: #fff;
+  font-weight: 600;
+}
+
