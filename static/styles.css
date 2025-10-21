@@ -7,14 +7,14 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#f4fbf7,#f5f9ff);color:#0b1b2b}
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:linear-gradient(90deg,var(--brand1),var(--brand2));color:#fff}
-.brand{display:flex;gap:10px;align-items:center}
-.logo{width:34px;height:34px;border-radius:10px;background:#fff;color:#0b1b2b;display:grid;place-items:center;font-size:18px}
+.brand{display:flex;align-items:left}
+.logo{width:36px;height:36px;border-radius:10px;color:#0b1b2b;display:grid;place-items:center;font-size:18px}
 .title{font-weight:700;letter-spacing:.5px}
 .user{display:flex;gap:10px;align-items:center}
 .container{max-width:1100px;margin:24px auto;padding:0 16px}
 
 .auth-card{max-width:420px;margin:40px auto;background:#fff;border-radius:14px;padding:24px;box-shadow:0 10px 24px rgba(0,0,0,.08)}
-.logo-circle{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--brand1),var(--brand2));display:grid;place-items:center;font-size:28px;color:#fff;margin:0 auto 10px}
+.logo-circle{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--brand1),var(--brand2));display:grid;place-items:center;font-size:28px;margin:0 auto 10px}
 .app-name{text-align:center;margin:6px 0 0}
 .subtitle{text-align:center;margin:0 0 16px;color:#557}
 .form{display:flex;flex-direction:column;gap:6px}
@@ -148,14 +148,12 @@ input:focus,select:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(28
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
 }
 
 .logo {
-  width: 34px;
-  height: 34px;
+  width: 64px;
+  height: 64px;
   border-radius: 10px;
-  background: #fff;
   color: #0b1b2b;
   display: grid;
   place-items: center;

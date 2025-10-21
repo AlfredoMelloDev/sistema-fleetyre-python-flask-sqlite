@@ -106,7 +106,6 @@ class OrdemServico(db.Model):
     itens = db.relationship("ItemOS", backref="os", cascade="all, delete-orphan")
     anexos = db.relationship("Anexo", backref="ordem", cascade="all, delete-orphan")
 
-
 class ItemOS(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     os_id = db.Column(db.Integer, db.ForeignKey("ordem_servico.id"), nullable=False)
@@ -689,13 +688,6 @@ def init_db_cli():
     seed_demo()
     print("Banco inicializado com dados de exemplo.")
 
-# ---- MAIN ----
-if __name__ == "__main__":
-    with app.app_context():
-        init_db()
-    app.run(host="0.0.0.0", port=5000, debug=True)
-
-
 # --- Cancelar serviço autorizado (mantém no histórico) ---
 @app.post("/servicos/<int:sid>/cancelar")
 @login_required(role="gestor")
@@ -717,3 +709,9 @@ def servico_excluir(sid):
     audit("excluir", "ServicoAutorizado", sid)
     flash("Serviço excluído.", "ok")
     return redirect(url_for("gestor_dashboard"))
+
+# ---- MAIN ----
+if __name__ == "__main__":
+    with app.app_context():
+        init_db()
+    app.run(host="0.0.0.0", port=5000, debug=True)
